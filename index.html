@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Safekeeping Enterprise | Elite Truck Dispatch & Back Office Support</title>
+  <meta name="description" content="Safekeeping Enterprise is an elite dispatch company helping owner operators and fleets find the next load, handle paperwork, and support payments so drivers can focus on the road." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Safekeeping Enterprise | Elite Dispatch" />
+  <meta property="og:description" content="We find your next load, handle the paperwork, and help get you paid faster so you can focus on the road." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a33;
+      --panel2:#101b2f;
+      --text:#eaf0ff;
+      --muted:#b7c4e5;
+      --line:rgba(234,240,255,.12);
+      --brand:#A27347;   /* logo gold */
+      --brand2:#242A37;  /* deep slate */
+      --good:#3ee4b5;
+      --warn:#ffd166;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:28px;
+      --max:1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 5%, rgba(162,115,71,.22), transparent 55%),
+        radial-gradient(900px 600px at 85% 10%, rgba(36,42,55,.22), transparent 55%),
+        radial-gradient(900px 600px at 50% 90%, rgba(62,228,181,.10), transparent 55%),
+        linear-gradient(180deg, #070b14 0%, var(--bg) 60%, #070b14 100%);
+      overflow-x:hidden;
+    }
+    /* Subtle brand geometry (echoes the logo angles) */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.20;
+      background:
+        linear-gradient(rgba(234,240,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(234,240,255,.035) 1px, transparent 1px),
+        repeating-linear-gradient(135deg, rgba(162,115,71,.06) 0 2px, transparent 2px 22px);
+      background-size: 44px 44px, 44px 44px, auto;
+      background-position: -1px -1px, -1px -1px, 0 0;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(7,11,20,.55);
+      border-bottom:1px solid rgba(234,240,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      letter-spacing:.2px;
+      font-weight:700;
+    }
+    /* Logo visibility boost */
+    .logo{
+      width:52px; height:52px; border-radius:16px;
+      padding:6px;
+      background: rgba(255,255,255,.98);
+      box-shadow: 0 12px 34px rgba(0,0,0,.28), 0 0 0 6px rgba(255,255,255,.06);
+      display:grid; place-items:center;
+      border:1px solid rgba(0,0,0,.10);
+    }
+    .logo img{width:100%; height:100%; object-fit:contain; display:block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+    .brand small{display:block; font-weight:600; color:var(--muted); letter-spacing:.3px}
+    .links{display:flex; align-items:center; gap:18px}
+    .links a{color:var(--muted); font-weight:600; font-size:14px}
+    .links a:hover{color:var(--text)}
+
+    .ctaRow{display:flex; align-items:center; gap:10px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid rgba(234,240,255,.14);
+      font-weight:700;
+      font-size:14px;
+      background: rgba(234,240,255,.06);
+      color:var(--text);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(234,240,255,.09); border-color: rgba(234,240,255,.22)}
+    .btn.primary{
+      border-color: rgba(162,115,71,.45);
+      background: rgba(162,115,71,.95);
+      color: #0b1220;
+      box-shadow: 0 16px 50px rgba(162,115,71,.20);
+    }
+    .btn.primary:hover{
+      background: rgba(36,42,55,.92);
+      color: var(--text);
+      border-color: rgba(162,115,71,.55);
+    }
+    .btn .dot{width:8px; height:8px; border-radius:50%; background:var(--good); box-shadow:0 0 0 6px rgba(62,228,181,.12)}
+
+    /* Hero */
+    .hero{padding:64px 0 28px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:28px;
+      align-items:stretch;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(234,240,255,.14);
+      background: rgba(234,240,255,.06);
+      color: var(--muted);
+      font-weight:700;
+      font-size:13px;
+    }
+    .pill b{color:var(--text)}
+    .pill .spark{width:9px; height:9px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 6px rgba(162,115,71,.12)}
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.55;
+      max-width: 58ch;
+    }
+
+    .heroActions{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+    .trust{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:20px;
+      color: var(--muted);
+      font-weight:700;
+      font-size:13px;
+    }
+    .trust span{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(234,240,255,.12);
+      background: rgba(234,240,255,.04);
+    }
+    .trust .icon{
+      width:22px; height:22px; border-radius:10px;
+      display:grid; place-items:center;
+      background: rgba(62,228,181,.12);
+      border:1px solid rgba(62,228,181,.25);
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(15,26,51,.85), rgba(16,27,47,.75));
+      border:1px solid rgba(234,240,255,.12);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+    }
+
+    .heroCard{padding:18px; position:relative; overflow:hidden}
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-120px -120px auto auto;
+      width:320px; height:320px;
+      background: radial-gradient(circle at 30% 30%, rgba(162,115,71,.25), transparent 60%),
+                  radial-gradient(circle at 60% 60%, rgba(36,42,55,.20), transparent 65%);
+      transform: rotate(8deg);
+      pointer-events:none;
+    }
+
+    .kpis{display:grid; grid-template-columns: repeat(2,1fr); gap:12px}
+    .kpi{
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid rgba(234,240,255,.12);
+      background: rgba(234,240,255,.04);
+    }
+    .kpi b{display:block; font-size:20px; letter-spacing:-.2px}
+    .kpi span{display:block; margin-top:4px; color:var(--muted); font-weight:700; font-size:13px; line-height:1.25}
+
+    .mini{
+      margin-top:12px;
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px dashed rgba(234,240,255,.18);
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+      line-height:1.45;
+    }
+    .mini strong{color:var(--text)}
+
+    /* Sections */
+    section{padding:36px 0}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    h2{
+      margin:0;
+      font-size: clamp(22px, 2.2vw, 30px);
+      letter-spacing:-.3px;
+    }
+    .lead{margin:0; color:var(--muted); font-weight:650; max-width:75ch; line-height:1.55}
+
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .grid2{display:grid; grid-template-columns: repeat(2, 1fr); gap:14px}
+
+    .feature{padding:16px}
+    .feature .top{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+    .badge{
+      width:40px; height:40px; border-radius:14px;
+      display:grid; place-items:center;
+      border:1px solid rgba(234,240,255,.12);
+      background: rgba(162,115,71,.12);
+      color: var(--brand);
+    }
+    .badge svg{width:20px; height:20px; display:block}
+    .feature h3{margin:0; font-size:16px; letter-spacing:-.1px}
+    .feature p{margin:8px 0 0; color:var(--muted); line-height:1.6; font-weight:650}
+
+    .how{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    .steps{padding:16px}
+    .step{display:flex; gap:12px; padding:12px; border-radius:var(--radius); border:1px solid rgba(234,240,255,.10); background:rgba(234,240,255,.04)}
+    .num{
+      width:34px; height:34px; border-radius:14px;
+      display:grid; place-items:center;
+      background: rgba(162,115,71,.95);
+      color:#0b1220;
+      border:1px solid rgba(234,240,255,.14);
+      font-weight:900;
+    }
+    .step b{display:block; font-size:14px}
+    .step span{display:block; margin-top:2px; color:var(--muted); font-weight:700; font-size:13px; line-height:1.45}
+
+    .side{padding:16px}
+    .side .list{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+    .side li{display:flex; gap:10px; align-items:flex-start; color:var(--muted); font-weight:700; line-height:1.5}
+    .check{
+      width:22px; height:22px; border-radius:10px;
+      display:grid; place-items:center;
+      background: rgba(62,228,181,.12);
+      border:1px solid rgba(62,228,181,.25);
+      flex:0 0 auto;
+      margin-top:1px;
+    }
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .price{padding:18px; position:relative; overflow:hidden}
+    .price.pop{border-color: rgba(162,115,71,.35)}
+    .price.pop:before{
+      content:"Recommended";
+      position:absolute; top:14px; right:14px;
+      font-size:12px; font-weight:900;
+      padding:8px 10px;
+      border-radius:999px;
+      background: linear-gradient(135deg, rgba(62,228,181,.92), rgba(162,115,71,.92));
+      border:1px solid rgba(234,240,255,.12);
+      color: #0b1220;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+    }
+    .price h3{margin:0; font-size:16px; letter-spacing:-.1px}
+    .planTag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.2px;
+      border:1px solid rgba(234,240,255,.12);
+      background: rgba(234,240,255,.06);
+      color: var(--text);
+      width: fit-content;
+    }
+    .planTag .miniDot{width:8px; height:8px; border-radius:999px; background: rgba(234,240,255,.7)}
+    .planTag.start{border-color: rgba(162,115,71,.32); background: rgba(162,115,71,.12)}
+    .planTag.start .miniDot{background: rgba(162,115,71,.95)}
+    .planTag.pro{border-color: rgba(62,228,181,.28); background: rgba(62,228,181,.12)}
+    .planTag.pro .miniDot{background: rgba(62,228,181,.95)}
+
+    .price .amt{margin:10px 0 6px; font-size:32px; font-weight:950; letter-spacing:-.6px}
+    .price .amt small{font-size:13px; font-weight:800; color:var(--muted)}
+    .price p{margin:0 0 12px; color:var(--muted); font-weight:650; line-height:1.55}
+    .price ul{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+    .price li{display:flex; gap:10px; color:var(--muted); font-weight:700; line-height:1.5}
+    .price .btn{margin-top:14px; width:100%}
+
+    /* Testimonials */
+    .quote{padding:16px}
+    .quote p{margin:0; color:var(--text); font-weight:750; line-height:1.6}
+    .quote .by{margin-top:10px; color:var(--muted); font-weight:800; font-size:13px}
+
+    /* FAQ */
+    details{border-radius:var(--radius); border:1px solid rgba(234,240,255,.12); background:rgba(234,240,255,.04); padding:12px 14px}
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:900; color:var(--text)}
+    details p{margin:10px 0 0; color:var(--muted); font-weight:650; line-height:1.6}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+
+    .hint{margin:10px 0 0; color:var(--muted); font-weight:700; font-size:12px; line-height:1.5}
+
+    /* HubSpot embed container */
+    .hubspotCard{padding:16px}
+    #hs-embed-294229424868-rnateh{width:100%}
+    #hs-embed-294229424868-rnateh iframe{width:100% !important; border:0; border-radius:14px}
+
+    .contactCard{padding:16px}
+    .contactCard h3{margin:0; font-size:16px}
+    .contactCard p{margin:8px 0 0; color:var(--muted); font-weight:650; line-height:1.6}
+    .callouts{margin-top:12px; display:grid; gap:10px}
+    .callout{padding:12px; border-radius:var(--radius); border:1px solid rgba(234,240,255,.10); background:rgba(234,240,255,.04)}
+    .callout b{display:block; font-size:13px}
+    .callout span{display:block; margin-top:4px; color:var(--muted); font-weight:700; font-size:13px; line-height:1.5}
+
+    footer{padding:28px 0 40px; color:var(--muted)}
+    footer .foot{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; border-top:1px solid rgba(234,240,255,.10); padding-top:18px}
+    footer a{color:var(--muted); font-weight:800}
+    footer a:hover{color:var(--text)}
+    .fine{max-width:88ch; font-size:12px; line-height:1.5; color:rgba(183,196,229,.9); font-weight:650}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns: 1fr}
+      .how{grid-template-columns: 1fr}
+      .pricing{grid-template-columns: 1fr}
+      .grid3{grid-template-columns: 1fr}
+      .grid2{grid-template-columns: 1fr}
+      .contact{grid-template-columns: 1fr}
+      .links{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="Safekeeping Enterprise home">
+        <span class="logo" aria-hidden="true">
+          <img src="logo-mark.png" alt="Safekeeping Enterprise logo" />
+        </span>
+        <div>
+          Safekeeping Enterprise
+          <small>Elite Dispatch • Paperwork • Payments</small>
+        </div>
+      </a>
+
+      <nav class="links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="ctaRow">
+        <a class="btn" href="https://meetings-na2.hubspot.com/christian-chickwanda" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Get a quote</a>
+        <a class="btn primary" href="https://meetings-na2.hubspot.com/christian-chickwanda" target="_blank" rel="noopener">Book a free dispatch consult</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div>
+          <span class="pill"><span class="spark" aria-hidden="true"></span><b>Elite dispatching</b> for owner operators and small fleets</span>
+          <h1>More miles. Less stress.<br/>We keep your wheels turning.</h1>
+          <p class="sub">
+            Safekeeping Enterprise finds your next load, handles the back office paperwork, and helps get you paid faster so you can focus on the road.
+          </p>
+
+          <div class="heroActions">
+            <a class="btn primary" href="https://meetings-na2.hubspot.com/christian-chickwanda" target="_blank" rel="noopener">Start dispatching today</a>
+            <a class="btn" href="#services">See what we handle</a>
+          </div>
+
+          <div class="trust" role="list">
+            <span role="listitem"><span class="icon" aria-hidden="true">✓</span>Load planning and rate negotiation</span>
+            <span role="listitem"><span class="icon" aria-hidden="true">✓</span>Carrier packets and BOL management</span>
+            <span role="listitem"><span class="icon" aria-hidden="true">✓</span>Invoicing and follow ups</span>
+          </div>
+        </div>
+
+        <aside class="card heroCard" aria-label="Dispatch highlights">
+          <div class="kpis">
+            <div class="kpi">
+              <b>24/7</b>
+              <span>Support mindset for drivers on the move</span>
+            </div>
+            <div class="kpi">
+              <b>Top tier</b>
+              <span>Load sourcing across major boards and brokers</span>
+            </div>
+            <div class="kpi">
+              <b>Clean docs</b>
+              <span>Packets, confirmations, BOLs, lumper, detention</span>
+            </div>
+            <div class="kpi">
+              <b>Faster pay</b>
+              <span>Invoicing + status follow ups to reduce delays</span>
+            </div>
+          </div>
+          <div class="mini">
+            <strong>Built for:</strong> Dry Van • Reefer • Flatbed • Power only • Hotshot (custom)
+            <br/>
+            <strong>Goal:</strong> Keep you booked with strong rates and minimal downtime.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>What we do for your trucking business</h2>
+          <p class="lead">Dispatch is more than booking a load. We cover the full back office workflow so you can drive and earn.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card feature">
+          <div class="top">
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7h11v10H3z"/>
+                <path d="M14 10h4l3 3v4h-7z"/>
+                <path d="M7 17a2 2 0 1 0 .001 0Z"/>
+                <path d="M18 17a2 2 0 1 0 .001 0Z"/>
+              </svg>
+            </div>
+            <h3>Load sourcing and booking</h3>
+          </div>
+          <p>We search, filter, and book loads that match your lanes, equipment, and goals then confirm details with the broker or shipper.</p>
+        </div>
+
+        <div class="card feature">
+          <div class="top">
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+                <path d="M9 9l-2 2 2 2"/>
+                <path d="M15 13l2-2-2-2"/>
+                <path d="M11 14l2-4"/>
+              </svg>
+            </div>
+            <h3>Rate negotiation</h3>
+          </div>
+          <p>We negotiate for better rates and fair accessorials (detention, layover, TONU, lumper) to protect your time.</p>
+        </div>
+
+        <div class="card feature">
+          <div class="top">
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6"/>
+                <path d="M8 13h8"/>
+                <path d="M8 17h6"/>
+              </svg>
+            </div>
+            <h3>Paperwork and compliance</h3>
+          </div>
+          <p>Carrier packets, broker onboarding, rate confirmations, BOLs, PODs organized and ready when you need them.</p>
+        </div>
+
+        <div class="card feature">
+          <div class="top">
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+            </div>
+            <h3>Check calls and tracking</h3>
+          </div>
+          <p>We keep brokers updated with pickup and delivery statuses and tracking requirements reducing interruptions while you drive.</p>
+        </div>
+
+        <div class="card feature">
+          <div class="top">
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2h12v20l-2-1-2 1-2-1-2 1-2-1-2 1z"/>
+                <path d="M9 6h6"/>
+                <path d="M9 10h6"/>
+                <path d="M9 14h6"/>
+              </svg>
+            </div>
+            <h3>Invoicing and payment follow up</h3>
+          </div>
+          <p>We send clean invoices with supporting docs and follow up on payment status to help minimize delays.</p>
+        </div>
+
+        <div class="card feature">
+          <div class="top">
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19V5"/>
+                <path d="M4 19h16"/>
+                <path d="M7 15l4-4 3 3 5-6"/>
+              </svg>
+            </div>
+            <h3>Lane strategy</h3>
+          </div>
+          <p>We track what’s working preferred lanes, weekly targets, and load timing so you can build consistency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>How it works</h2>
+          <p class="lead">A simple, professional process. You stay in control. We do the heavy lifting.</p>
+        </div>
+      </div>
+
+      <div class="how">
+        <div class="card steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <b>Quick onboarding</b>
+              <span>Share your MC/DOT, equipment type, preferred lanes, and weekly goals.</span>
+            </div>
+          </div>
+          <div class="step" style="margin-top:10px">
+            <div class="num">2</div>
+            <div>
+              <b>We find and negotiate loads</b>
+              <span>We source options, negotiate rates, and send you the best choices for approval.</span>
+            </div>
+          </div>
+          <div class="step" style="margin-top:10px">
+            <div class="num">3</div>
+            <div>
+              <b>Dispatch + paperwork handled</b>
+              <span>Rate confirmations, check calls, tracking, BOL/POD management organized end to end.</span>
+            </div>
+          </div>
+          <div class="step" style="margin-top:10px">
+            <div class="num">4</div>
+            <div>
+              <b>Invoice and payment support</b>
+              <span>We submit invoices with clean docs and follow up to keep payments moving.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card side">
+          <h3 style="margin:0">What makes us “elite”</h3>
+          <p class="lead" style="margin-top:8px">We operate like a back office team fast response, clean documents, and strong communication.</p>
+          <ul class="list">
+            <li><span class="check" aria-hidden="true">✓</span><span>Driver first coordination so you’re not constantly on the phone.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Professional broker relationships and consistent follow through.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Accessorial awareness (detention, layover, TONU) so your time is respected.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Weekly planning so you can run lanes with purpose not guesswork.</span></li>
+          </ul>
+
+          <div class="mini" style="margin-top:14px">
+            <strong>Note:</strong> We are a dispatch service and do not act as a freight broker. You retain authority and approve every load.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>Simple pricing</h2>
+          <p class="lead">Choose the level of support you want. Custom plans available for fleets.</p>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div class="card price">
+          <h3>Starter</h3>
+          <div class="planTag start"><span class="miniDot" aria-hidden="true"></span>6am–5pm service</div>
+          <div class="amt">3% <small>/ gross per load</small></div>
+          <p>Great for new owner operators who want help getting consistent loads during standard hours.</p>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><span>Load sourcing and booking</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Rate confirmations</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Basic check calls</span></li>
+          </ul>
+          <a class="btn" href="https://meetings-na2.hubspot.com/christian-chickwanda" target="_blank" rel="noopener">Get started</a>
+        </div>
+
+        <div class="card price pop">
+          <h3>Pro Dispatch</h3>
+          <div class="planTag pro"><span class="miniDot" aria-hidden="true"></span>24/7 service</div>
+          <div class="amt">5% <small>/ gross per load</small></div>
+          <p>Our most popular plan dispatch + back office support with around the clock coverage.</p>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><span>Load sourcing + stronger negotiation</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Full paperwork management</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Invoicing + payment follow up</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Accessorial support (detention, layover)</span></li>
+          </ul>
+          <a class="btn primary" href="https://meetings-na2.hubspot.com/christian-chickwanda" target="_blank" rel="noopener">Book a free consult</a>
+        </div>
+
+        <div class="card price">
+          <h3>Fleet</h3>
+          <div class="amt">Custom <small>/ per truck</small></div>
+          <p>Designed for multi truck fleets needing reliable coverage and reporting.</p>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span><span>Dedicated dispatcher(s)</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Team communication + KPI tracking</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Document control and billing workflows</span></li>
+          </ul>
+          <a class="btn" href="https://meetings-na2.hubspot.com/christian-chickwanda" target="_blank" rel="noopener">Request a quote</a>
+        </div>
+      </div>
+
+      <p class="fine" style="margin-top:12px">
+        Pricing shown is a common structure in the industry. You can replace these numbers with your real rates.
+        Consider adding a minimum weekly fee, a per load option, or a discounted fleet rate.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>What carriers say</h2>
+          <p class="lead">Example testimonials for layout only (replace with real carrier quotes when available).</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card quote">
+          <p>“They kept me booked back to back and handled all the broker check calls. I just drove.”</p>
+          <div class="by">Jordan M. • Owner Operator • Dry Van • Oct 2025</div>
+        </div>
+        <div class="card quote">
+          <p>“Paperwork was always clean. Invoicing went out same day, and payments stopped getting ‘lost.’”</p>
+          <div class="by">Alexis R. • Small Fleet • Reefer • Nov 2025</div>
+        </div>
+        <div class="card quote">
+          <p>“Best part: lane strategy. We stopped chasing random loads and started hitting weekly numbers.”</p>
+          <div class="by">Marcus T. • Owner Operator • Flatbed • Dec 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>FAQ</h2>
+          <p class="lead">Quick answers to common questions from drivers and fleets.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <details open>
+            <summary>Do I have to accept every load you find?</summary>
+            <p>No. You approve every load before booking. We send options that match your lanes and goals, but you stay in control.</p>
+          </details>
+          <details>
+            <summary>What paperwork do you handle?</summary>
+            <p>Carrier packets, rate confirmations, BOL/POD tracking, lumper/detention documents, and clean invoicing packages depending on your plan.</p>
+          </details>
+          <details>
+            <summary>Do you work with all equipment types?</summary>
+            <p>We commonly support Dry Van, Reefer, Flatbed, Power only, and can discuss Hotshot/custom operations as needed.</p>
+          </details>
+        </div>
+
+        <div>
+          <details open>
+            <summary>How do you help with payments?</summary>
+            <p>We submit invoices with complete documents and follow up on status with brokers/AR. We don’t guarantee payment timing, but we reduce delays caused by missing docs or lack of follow up.</p>
+          </details>
+          <details>
+            <summary>Are you a freight broker?</summary>
+            <p>No. Safekeeping Enterprise is a dispatch service. Carriers retain their own authority and contract with brokers directly.</p>
+          </details>
+          <details>
+            <summary>How do we start?</summary>
+            <p>Click below to request a quote or book a free dispatch consult. We’ll follow up fast with a clear plan and pricing.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <div>
+          <h2>Get a quote / book a consult</h2>
+          <p class="lead">Click below to request a quote or book a free dispatch consult. We’ll follow up fast with a clear plan and pricing.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="card hubspotCard">
+          <div id="hs-embed-294229424868-rnateh"></div>
+          <a class="btn primary" href="https://meetings-na2.hubspot.com/christian-chickwanda" target="_blank" rel="noopener" style="width:100%; margin-top:12px">Book a free dispatch consult</a>
+        </div>
+
+        <div class="card contactCard">
+          <h3>Prefer to talk now?</h3>
+          <p>
+            Call or text and we’ll walk through your lanes and goals.
+          </p>
+
+          <div class="callouts">
+            <div class="callout">
+              <b>Phone</b>
+              <span><a href="tel:+13074187810">(307) 418 7810</a></span>
+            </div>
+            <div class="callout">
+              <b>Email</b>
+              <span><a href="mailto:safekeepingenterprise@gmail.com">safekeepingenterprise@gmail.com</a></span>
+            </div>
+            <div class="callout">
+              <b>Hours</b>
+              <span>Mon–Sat • Dispatch coverage by agreement</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand" style="gap:10px">
+          <span class="logo" aria-hidden="true" style="width:40px;height:40px;border-radius:14px">
+            <img src="logo-mark.png" alt="Safekeeping Enterprise logo" />
+          </span>
+          <div>
+            Safekeeping Enterprise
+            <small>Dispatch and back office support</small>
+          </div>
+        </div>
+        <p class="fine" style="margin-top:12px">
+          Disclaimer: Safekeeping Enterprise provides dispatch and administrative support services to motor carriers.
+          We do not operate as a freight broker and do not take possession of freight.
+        </p>
+      </div>
+
+      <div style="display:grid; gap:8px">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div style="display:grid; gap:8px">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <span style="font-weight:800">© <span id="year"></span> Safekeeping Enterprise</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- HubSpot Tracking -->
+<script type="text/javascript" id="hs-script-loader" async defer src="https://js.hs-scripts.com/244858181.js"></script>
+
+<!-- HubSpot Embed (CTA) -->
+<script charset="utf-8" type="text/javascript" src="https://js.hubspot.com/content-embed/v1.js"></script>
+
+<script>
+  // Update footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // HubSpot CTA embed
+  (function initHubSpotEmbed(){
+    function run(){
+      if (typeof hbspt === "undefined" || !hbspt.content){
+        return setTimeout(run, 200);
+      }
+      hbspt.content.create({
+        region: "na2",
+        portalId: "244858181",
+        embedId: "294229424868",
+        elementId: "hs-embed-294229424868-rnateh"
+      });
+    }
+    run();
+  })();
+</script>
+
+</body>
+</html>
